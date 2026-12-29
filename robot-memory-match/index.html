@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Robot Memory Match</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: linear-gradient(180deg, #6A1B9A 0%, #43105F 100%); }
+        #face { width: 1280px; height: 720px; }
+        /* The splash screen is the very first element of the page itself:
+           pure HTML/CSS, no game assets, so it is on screen before any
+           card picture can load. The skill removes it once its own
+           splash (with the crew) is up. */
+        #splash { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; z-index: 10;
+            background: linear-gradient(180deg, #6A1B9A 0%, #43105F 100%);
+            color: #FAF0D7; text-align: center; font-family: sans-serif; }
+        #splash .s-title { margin-top: 355px; font-size: 76px; font-weight: bold; }
+        #splash .s-sub { margin-top: 24px; font-size: 31px; color: #EAD9FB; }
+        #splash .s-note { margin-top: 12px; font-size: 27px; color: #D9C2F2; }
+        #splash .s-bar { width: 520px; height: 16px; margin: 30px auto 0; background: #2E1145; border-radius: 8px; }
+        #splash .s-fill { height: 16px; width: 0; background: #C9A227; border-radius: 8px; animation: sfill 3.2s ease-out forwards; }
+        @keyframes sfill { from { width: 0; } to { width: 520px; } }
+        #splash .s-ready { margin-top: 22px; font-size: 24px; color: #EAD9FB; }
+    </style>
+</head>
+<body>
+    <div id="face"></div>
+    <div id="splash">
+        <div class="s-title">Robot Memory Match</div>
+        <div class="s-sub">Find all 6 pairs before time runs out</div>
+        <div class="s-note">Level 1 gives you 90 seconds</div>
+        <div class="s-bar"><div class="s-fill"></div></div>
+        <div class="s-ready">Getting your robots ready&#8230;</div>
+    </div>
+    <script>const Skill = require('./index'); const skill = new Skill();</script>
+</body>
+</html>
